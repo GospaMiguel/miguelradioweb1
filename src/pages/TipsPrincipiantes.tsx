@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/Navigation";
 import { Section } from "@/components/Section";
 import { Lightbulb, Radio, BookOpen, Users, Headphones } from "lucide-react";
+import { getConsejoDelDia, getFechaConsejo } from "@/data/tipsPrincipiantes";
 
 const tips = [
   {
@@ -64,6 +65,9 @@ const TipsPrincipiantes = () => {
             </h3>
             <p className="text-gray-300 text-sm md:text-base text-justify">
               {getConsejoDelDia()}
+            </p>
+            <p className="text-gray-400 text-xs md:text-sm mt-3 italic">
+              {getFechaConsejo()}
             </p>
           </div>
         </Section>
