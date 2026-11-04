@@ -2,13 +2,41 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 import { ContactSection } from "@/components/ContactSection";
-import { Radio, Users, Calendar, Wrench, Image as ImageIcon, Antenna, Lightbulb, BookOpen, Headphones } from "lucide-react";
+import { Radio, Users, Calendar, Wrench, Image as ImageIcon, Antenna, Lightbulb, BookOpen, Headphones, FileText, MapPin, Clock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { categories } from "./Galeria";
 import logoAsociacion from "@/assets/logo-asociacion.webp";
 const infografiaAsociacion = { url: "/nuestra-asociacion-infografia.png" };
 import cafeteriaDonLucas from "@/assets/cafeteria-don-lucas.jpg";
 import saleskitSK164 from "@/assets/saleskit-sk-164-equipo-cb.jpg";
+import cartelMedioMaraton from "@/assets/actividades/medio-maraton-bajo-pas-2026-cartel.jpg";
+
+// Agenda de actividades de la temporada: se añade una entrada nueva por cada fecha.
+const agendaActividades = [
+  {
+    fecha: "12/09/2026",
+    dia: "12",
+    mes: "SEP",
+    anio: "2026",
+    fechaCompleta: "Sábado, 12 de septiembre de 2026",
+    hora: "18:00 h",
+    titulo: "39.º Medio Maratón Bajo Pas",
+    lugar: "Oruña de Piélagos — Barrio El Puente, junto al Parque del Muelle",
+    descripcion:
+      "Una de las carreras de fondo con más tradición de Cantabria, que celebra su 39.ª edición bajo el lema «Corre. Disfruta. Supérate.». Como asociación colaboramos con la organización situando nuestras emisoras en los diferentes puntos kilométricos para ir comunicando al coordinador de carrera los dorsales de los corredores que van pasando.",
+    detalles: [
+      "21,097 km",
+      "Desnivel +63 m",
+      "Avituallamientos cada 5 km",
+      "600 plazas",
+      "Medalla finisher",
+      "Organiza: CD Oruña Bajo Pas",
+    ],
+    pdf: "/actividades/39-medio-maraton-bajo-pas-2026.pdf",
+    imagen: cartelMedioMaraton,
+    alt: "Cartel del 39 Medio Maratón Bajo Pas, carrera de 21 kilómetros en Oruña de Piélagos, Cantabria, el 12 de septiembre de 2026",
+  },
+];
 
 const tips = [
   {
