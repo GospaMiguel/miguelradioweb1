@@ -17,7 +17,7 @@ export const consejosDelDia: string[] = [
   "Cuida la alimentación del equipo. Un conector flojo o un cable demasiado fino provoca caídas de tensión y distorsión en la señal.",
   "Antes de comprar un equipo de segunda mano, revisa recepción, emisión y que la pantalla no tenga píxeles muertos.",
   "Anota o graba tus primeros contactos. Compararlos dentro de unos meses te mostrará tu evolución.",
-  "Sube la antena todo lo que puedas y aléjala de obstácuos. Cada metro y cada obstáculo menos se nota en el alcance.",
+  "Sube la antena todo lo que puedas y aléjala de obstáculos. Cada metro y cada obstáculo menos se nota en el alcance.",
   "Usa la potencia mínima necesaria para mantener un contacto. Hablar más fuerte no se oye mejor y molesta a los demás.",
   "Transmite siempre con tu propio distintivo de llamada y nunca sin la licencia correspondiente.",
   "Aprende a manejar un medidor de SWR, un coaxial y un dipolo: son las tres herramientas que más vas a tocar en tu estación.",

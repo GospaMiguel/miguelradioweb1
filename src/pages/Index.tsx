@@ -10,6 +10,7 @@ const infografiaAsociacion = { url: "/nuestra-asociacion-infografia.png" };
 import cafeteriaDonLucas from "@/assets/cafeteria-don-lucas.jpg";
 import saleskitSK164 from "@/assets/saleskit-sk-164-equipo-cb.jpg";
 import cartelMedioMaraton from "@/assets/actividades/medio-maraton-bajo-pas-2026-cartel.jpg";
+import { getConsejoDelDia, getFechaConsejo } from "@/data/tipsPrincipiantes";
 
 // Agenda de actividades de la temporada: se añade una entrada nueva por cada fecha.
 const agendaActividades = [
@@ -496,9 +497,11 @@ const Index = () => {
               <Lightbulb className="h-4 w-4 md:h-5 md:w-5" />
               Consejo del día
             </h3>
-            <p className="text-gray-300 text-sm md:text-base">
-              La paciencia es clave en la radioafición. No te desanimes si al principio no consigues contactos. 
-              Practica tu técnica, mejora tu antena y verás cómo los resultados llegan.
+            <p className="text-gray-300 text-sm md:text-base text-justify">
+              {getConsejoDelDia()}
+            </p>
+            <p className="text-gray-400 text-xs md:text-sm mt-3 italic">
+              {getFechaConsejo()}
             </p>
           </div>
         </div>
