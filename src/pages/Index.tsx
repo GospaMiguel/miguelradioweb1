@@ -2,13 +2,41 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 import { ContactSection } from "@/components/ContactSection";
-import { Radio, Users, Calendar, Wrench, Image as ImageIcon, Antenna, Lightbulb, BookOpen, Headphones } from "lucide-react";
+import { Radio, Users, Calendar, Wrench, Image as ImageIcon, Antenna, Lightbulb, BookOpen, Headphones, FileText, MapPin, Clock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { categories } from "./Galeria";
 import logoAsociacion from "@/assets/logo-asociacion.webp";
 const infografiaAsociacion = { url: "/nuestra-asociacion-infografia.png" };
 import cafeteriaDonLucas from "@/assets/cafeteria-don-lucas.jpg";
 import saleskitSK164 from "@/assets/saleskit-sk-164-equipo-cb.jpg";
+import cartelMedioMaraton from "@/assets/actividades/medio-maraton-bajo-pas-2026-cartel.jpg";
+
+// Agenda de actividades de la temporada: se añade una entrada nueva por cada fecha.
+const agendaActividades = [
+  {
+    fecha: "12/09/2026",
+    dia: "12",
+    mes: "SEP",
+    anio: "2026",
+    fechaCompleta: "Sábado, 12 de septiembre de 2026",
+    hora: "18:00 h",
+    titulo: "39.º Medio Maratón Bajo Pas",
+    lugar: "Oruña de Piélagos — Barrio El Puente, junto al Parque del Muelle",
+    descripcion:
+      "Una de las carreras de fondo con más tradición de Cantabria, que celebra su 39.ª edición bajo el lema «Corre. Disfruta. Supérate.». Como asociación colaboramos con la organización situando nuestras emisoras en los diferentes puntos kilométricos para ir comunicando al coordinador de carrera los dorsales de los corredores que van pasando.",
+    detalles: [
+      "21,097 km",
+      "Desnivel +63 m",
+      "Avituallamientos cada 5 km",
+      "600 plazas",
+      "Medalla finisher",
+      "Organiza: CD Oruña Bajo Pas",
+    ],
+    pdf: "/actividades/39-medio-maraton-bajo-pas-2026.pdf",
+    imagen: cartelMedioMaraton,
+    alt: "Cartel del 39 Medio Maratón Bajo Pas, carrera de 21 kilómetros en Oruña de Piélagos, Cantabria, el 12 de septiembre de 2026",
+  },
+];
 
 const tips = [
   {
@@ -175,6 +203,78 @@ const Index = () => {
             <p>
               Otro evento al que solemos asistir anualmente es al Merca Astur Radio, cada 10 de mayo en Oviedo, en el cual se compra y vende todo tipo de emisoras y antenas nuevas y de segunda mano. Dan charlas sobre tecnologías nuevas de nuestro hobby. Comemos por Oviedo, pasamos el día por allí y volvemos a Santander.
             </p>
+          </div>
+
+          <div className="mt-12 md:mt-16 pt-8 md:pt-10 border-t-2 border-primary/40">
+            <h3 className="font-display text-lg md:text-2xl font-bold text-white text-center mb-2 notranslate" translate="no">
+              AGENDA DE ACTIVIDADES POR FECHAS
+            </h3>
+            <p className="text-foreground/80 text-center text-sm md:text-base mb-8 md:mb-10">
+              Iremos incorporando aquí las actividades de la temporada, ordenadas por fecha de celebración.
+            </p>
+
+            <ol className="space-y-8 md:space-y-10">
+              {agendaActividades.map((actividad) => (
+                <li key={actividad.fecha} className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 md:gap-6 items-start">
+                  <div className="flex flex-row md:flex-col items-center justify-center md:justify-start gap-3 md:gap-0">
+                    <div className="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-full bg-black border-2 border-primary shadow-[0_0_20px_rgba(128,0,32,0.6)] flex flex-col items-center justify-center text-center">
+                      <span className="font-display text-xl md:text-2xl font-bold text-white leading-none">{actividad.dia}</span>
+                      <span className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-primary mt-1">{actividad.mes}</span>
+                      <span className="text-[10px] md:text-xs text-foreground/70">{actividad.anio}</span>
+                    </div>
+                    <span className="hidden md:block w-px flex-1 min-h-[1.5rem] bg-primary/30 mt-4" />
+                  </div>
+
+                  <article className="w-full rounded-xl border border-primary/30 bg-muted/20 p-4 md:p-6 shadow-xl">
+                    <div className="flex flex-col sm:flex-row gap-4 md:gap-6">
+                      <img
+                        src={actividad.imagen}
+                        alt={actividad.alt}
+                        loading="lazy"
+                        className="w-full sm:w-44 md:w-52 h-auto object-contain rounded-lg border border-primary/20 shadow-lg self-center sm:self-start"
+                      />
+                      <div className="flex-1 space-y-3">
+                        <h4 className="font-display text-lg md:text-2xl font-bold text-white">{actividad.titulo}</h4>
+                        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs md:text-sm text-foreground/90">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-primary" />
+                            {actividad.fechaCompleta}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5 text-primary" />
+                            {actividad.hora}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 text-primary" />
+                            {actividad.lugar}
+                          </span>
+                        </div>
+                        <p className="text-foreground text-sm md:text-base leading-relaxed text-justify">{actividad.descripcion}</p>
+                        <ul className="flex flex-wrap gap-2">
+                          {actividad.detalles.map((detalle) => (
+                            <li
+                              key={detalle}
+                              className="rounded-full border border-primary/40 bg-black/60 px-3 py-1 text-[11px] md:text-xs text-foreground"
+                            >
+                              {detalle}
+                            </li>
+                          ))}
+                        </ul>
+                        <a
+                          href={actividad.pdf}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs md:text-sm font-semibold text-primary-foreground shadow-[0_0_18px_rgba(128,0,32,0.5)] transition-transform hover:scale-[1.03]"
+                        >
+                          <FileText className="w-4 h-4" />
+                          Ver cartel y dossier en PDF
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </Section>
