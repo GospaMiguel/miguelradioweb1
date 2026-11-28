@@ -465,12 +465,13 @@ const Galeria = () => {
             </label>
             <select
               id="category-select"
+              translate="no"
               value={selectedCategory}
               onChange={(e) => {
                 setSelectedCategory(e.target.value);
                 setCurrentItemIndex(0);
               }}
-              className="w-full max-w-xl px-4 py-2 rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none"
+              className="notranslate w-full max-w-xl px-4 py-2 rounded-lg border border-border bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -486,30 +487,36 @@ const Galeria = () => {
               {/* Tabs para Fotos y Videos */}
               <div className="flex gap-2 md:gap-4 border-b border-border pb-3 md:pb-4">
                 <button
+                  translate="no"
                   onClick={() => {
                     setCurrentMediaType("image");
                     setCurrentItemIndex(0);
                   }}
-                  className={`px-4 md:px-6 py-2 rounded-lg font-semibold transition-colors text-sm md:text-base ${
+                  className={`notranslate px-4 md:px-6 py-2 rounded-lg font-semibold transition-colors text-sm md:text-base ${
                     currentMediaType === "image"
                       ? "bg-secondary text-secondary-foreground"
                       : "text-foreground hover:bg-muted"
                   }`}
                 >
-                  Fotos ({photos.length})
+                  <span key={`${selectedCategory}-photos-${photos.length}`}>
+                    {`Fotos (${photos.length})`}
+                  </span>
                 </button>
                 <button
+                  translate="no"
                   onClick={() => {
                     setCurrentMediaType("video");
                     setCurrentItemIndex(0);
                   }}
-                  className={`px-4 md:px-6 py-2 rounded-lg font-semibold transition-colors text-sm md:text-base ${
+                  className={`notranslate px-4 md:px-6 py-2 rounded-lg font-semibold transition-colors text-sm md:text-base ${
                     currentMediaType === "video"
                       ? "bg-accent text-accent-foreground"
                       : "text-foreground hover:bg-muted"
                   }`}
                 >
-                  Videos ({videos.length})
+                  <span key={`${selectedCategory}-videos-${videos.length}`}>
+                    {`Vídeos (${videos.length})`}
+                  </span>
                 </button>
               </div>
 
