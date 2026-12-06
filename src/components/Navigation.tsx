@@ -36,6 +36,7 @@ const navItems: NavItem[] = [
       { id: "que-ofrecemos", label: "Qué ofrecemos", path: "/#que-ofrecemos" },
       { id: "actividades", label: "Actividades", path: "/#actividades" },
       { id: "reuniones", label: "Reuniones", path: "/#reuniones" },
+      { id: "ultimas-noticias", label: "Últimas noticias", path: "/#ultimas-noticias" },
     ],
   },
   { id: "galeria", label: "Galería" },
@@ -290,7 +291,7 @@ export const Navigation = ({ currentPage }: NavigationProps) => {
                         onClick={() => handleSubItemClick(subItem, item.id)}
                         className="text-white hover:bg-purple-600/40 cursor-pointer font-sans"
                       >
-                        {subItem.label}
+                        <span translate="no" className="notranslate">{subItem.label}</span>
                       </DropdownMenuItem>
                     ))}
                   </DropdownMenuContent>
@@ -352,7 +353,7 @@ export const Navigation = ({ currentPage }: NavigationProps) => {
                         activeItem === item.id ? "bg-purple-600/60 text-white hover:bg-purple-600/70" : "hover:bg-purple-600/40"
                       }`}
                     >
-                      ↳ {subItem.label}
+                      <span translate="no" className="notranslate">↳ {subItem.label}</span>
                     </Button>
                   ))}
                 </div>
