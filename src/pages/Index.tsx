@@ -155,6 +155,9 @@ const Index = () => {
               y los que sabíamos de electrónica nos los construíamos con estos kits que vendían de la casa Saleskit.&rdquo;
             </p>
           </div>
+          <section id="ultimas-noticias" aria-labelledby="ultimas-noticias-titulo" className="pt-6 md:pt-8 border-t border-border/30 scroll-mt-24">
+            <h3 id="ultimas-noticias-titulo" translate="no" className="notranslate font-display text-xl md:text-2xl font-bold text-foreground text-center">Últimas noticias</h3>
+          </section>
         </div>
         </Section>
       </div>
