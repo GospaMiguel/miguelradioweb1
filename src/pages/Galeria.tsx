@@ -3,6 +3,13 @@ import { useSearchParams } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import navidad2026_1 from "@/assets/galeria/comida-navidad-2026-1.jpg";
+import navidad2026_2 from "@/assets/galeria/comida-navidad-2026-2.jpg";
+import navidad2026_3 from "@/assets/galeria/comida-navidad-2026-3.jpg";
+import navidad2026_4 from "@/assets/galeria/comida-navidad-2026-4.jpg";
+import navidad2026_5 from "@/assets/galeria/comida-navidad-2026-5.jpg";
+import navidad2026_6 from "@/assets/galeria/comida-navidad-2026-6.jpg";
+import navidad2026_7 from "@/assets/galeria/comida-navidad-2026-7.jpg";
 import comida2025Grupo1 from "@/assets/galeria/comida-2025-grupo1.jpg";
 import comida2025Grupo2 from "@/assets/galeria/comida-2025-grupo2.jpg";
 import comida2025Mesa1 from "@/assets/galeria/comida-2025-mesa1.jpg";
@@ -58,6 +65,55 @@ export interface Category {
 }
 
 export const categories: Category[] = [
+  // 2026 - Diciembre
+  {
+    id: "comida-navidad-2026",
+    name: "COMIDA DE NAVIDAD DE 2026",
+    items: [
+      {
+        thumbnail: navidad2026_1,
+        full: navidad2026_1,
+        alt: "Comida de Navidad de 2026 - Foto 1",
+        type: "image",
+      },
+      {
+        thumbnail: navidad2026_2,
+        full: navidad2026_2,
+        alt: "Comida de Navidad de 2026 - Foto 2",
+        type: "image",
+      },
+      {
+        thumbnail: navidad2026_3,
+        full: navidad2026_3,
+        alt: "Comida de Navidad de 2026 - Foto 3",
+        type: "image",
+      },
+      {
+        thumbnail: navidad2026_4,
+        full: navidad2026_4,
+        alt: "Comida de Navidad de 2026 - Foto 4",
+        type: "image",
+      },
+      {
+        thumbnail: navidad2026_5,
+        full: navidad2026_5,
+        alt: "Comida de Navidad de 2026 - Foto 5",
+        type: "image",
+      },
+      {
+        thumbnail: navidad2026_6,
+        full: navidad2026_6,
+        alt: "Comida de Navidad de 2026 - Foto 6",
+        type: "image",
+      },
+      {
+        thumbnail: navidad2026_7,
+        full: navidad2026_7,
+        alt: "Comida de Navidad de 2026 - Foto 7",
+        type: "image",
+      },
+    ],
+  },
   // 2025 - Diciembre
   {
     id: "reunion-anual-2025",
