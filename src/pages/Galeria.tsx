@@ -112,6 +112,13 @@ export const categories: Category[] = [
         alt: "Comida de Navidad de 2026 - Foto 7",
         type: "image",
       },
+      {
+        thumbnail: navidad2026_1,
+        full: "",
+        alt: "Vídeo de la Comida de Navidad de 2026",
+        type: "video",
+        videoId: "vYQdDoxvoUM",
+      },
     ],
   },
   // 2025 - Diciembre
