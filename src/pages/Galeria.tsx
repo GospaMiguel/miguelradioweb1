@@ -653,14 +653,18 @@ const Galeria = () => {
 
           {/* Contenido: Imagen o Video */}
           {currentItems[currentItemIndex]?.type === "video" ? (
-            <iframe
-              src={`https://www.youtube.com/embed/${currentItems[currentItemIndex]?.videoId}?autoplay=1`}
-              title={currentItems[currentItemIndex]?.alt}
-              className="w-[90vw] h-[50.625vw] max-h-[90vh] max-w-[160vh]"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
+            <div
+              className="aspect-video w-[min(90vw,142.22vh)] bg-black"
               onClick={(e) => e.stopPropagation()}
-            />
+            >
+              <iframe
+                src={`https://www.youtube.com/embed/${currentItems[currentItemIndex]?.videoId}?autoplay=1`}
+                title={currentItems[currentItemIndex]?.alt}
+                className="h-full w-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
           ) : (
             <img
               src={currentItems[currentItemIndex]?.full}
