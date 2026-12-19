@@ -117,7 +117,7 @@ export const categories: Category[] = [
         full: "",
         alt: "Vídeo de la Comida de Navidad de 2026",
         type: "video",
-        videoId: "vYQdDoxvoUM",
+        videoId: "2cLNxGYELws",
       },
     ],
   },
